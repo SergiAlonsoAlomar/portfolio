@@ -1,0 +1,34 @@
+---
+import Studies from "./icons/Studies.astro"
+
+const STUDIES = [
+    {
+        title: 'CFGS - Desarrollo de Aplicaciones Web',
+        date: '2022-2024',
+    },
+    {
+        title: 'CFGS - Desarrollo de Aplicaciones Multiplataforma',
+        date: '2024-2025',
+    }
+]
+---
+
+<p class="text-lg mb-6 text-pretty">
+    Soy un apasionado de la programación, siempre con ganas de aprender nuevas tecnologías y mejorar día a día. Me considero una persona comprometida y constante con mi trabajo. Fuera del código, me gusta mucho hacer todo tipo de deportes, socializar y cuidar tanto de mí como de quienes me rodean. En definitiva, soy un desarrollador motivado que busca mantener un equilibrio saludable entre lo profesional y lo personal.
+</p>
+<h3 class="text-2xl font-semibold text-[#00F5D4] mb-4">
+    Estudios
+</h3>
+<ol class="relative ml-3">
+    {
+
+        STUDIES.map(({title, date}) => (
+            <li class="mb-10 ms-4">
+                <p class="text-large font-semibold flex gap-x-3 items-center">
+				    <Studies class="size-7"/>{title} -<em class="text-[#FF6B35]">{date}</em>
+			    </p>
+            </li>
+        ))
+    }
+</ol>
+

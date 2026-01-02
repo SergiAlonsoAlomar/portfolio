@@ -1,0 +1,72 @@
+---
+import AndroidStudio from "../components/skills/AndroidStudio.astro";
+import Angular from "./skills/Angular.astro";
+import C from "./skills/C.astro";
+import CSS from "./skills/Css.astro";
+import JS from "./skills/JS.astro";
+import PHP from "./skills/Php.astro";
+import Python from "./skills/Python.astro";
+import React from "./skills/React.astro";
+import SQL from "./skills/Sql.astro";
+import Wordpress from "./skills/Wordpress.astro";
+import XML from "./skills/Xml.astro";
+
+const SKILLS = [
+    {
+        name: "Android Studio",
+        icon: AndroidStudio ,
+    },
+    {
+        name: "Angular",
+        icon: Angular ,
+    },
+    {
+        name: "C",
+        icon: C ,
+    },
+    {
+        name: "CSS",
+        icon: CSS ,
+    },
+    {
+        name: "JavaScript",
+        icon: JS ,
+    },
+    {
+        name: "PHP",
+        icon: PHP ,
+    },
+    {
+        name: "Python",
+        icon: Python ,
+    },
+    {
+        name: "React",
+        icon: React ,
+    },
+    {
+        name: "SQL",
+        icon: SQL ,
+    },
+    {
+        name: "WordPress",
+        icon: Wordpress ,
+    },
+    {
+        name: "XML",
+        icon: XML ,
+    },
+];
+---
+
+<div class="flex flex-wrap justify-center gap-6 p-6">
+{
+
+  SKILLS.map(({ name, icon: Icon }) => (
+    <div class="flex flex-col items-center gap-2">
+      <Icon />
+      <span class="text-white text-sm">{name}</span>
+    </div>
+  ))
+}
+</div>

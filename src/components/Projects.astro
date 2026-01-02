@@ -1,0 +1,75 @@
+---
+import WordPress from "./skills/Wordpress.astro"
+import CSS from "./skills/Css.astro"
+import JavaScript from "./skills/JS.astro"
+import PHP from "./skills/Php.astro"
+import CodeIgniter from "./skills/CodeIgniter.astro"
+
+const TAGS = {
+    WORDPRESS: {
+        name: 'Wordpress',
+        icon: WordPress
+    },
+    CSS: {
+        name: 'CSS',
+        icon: CSS
+    },
+    JAVASCRIPT: {
+        name: 'JavaScript',
+        icon: JavaScript
+    },
+    PHP: {
+        name: 'PHP',
+        icon: PHP
+    },
+    CODEIGNITER: {
+        name: 'CodeIgniter',
+        icon: CodeIgniter
+    },
+}
+
+const PROJECTS = [
+    {
+        title: 'EscolaPort',
+        description: 'Ayudé a mantener y mejorar la web de EscolaPort. Conseguí hacer algunos cambios importantes para mejorar la experiencia de usuario y la funcionalidad del sitio y conseguí ayudar en la optimización del rendimiento de la web.',
+        link: 'https://escolaportbarcelona.com/es/',
+        github: '#',
+        image: '/projects/EscolaPort.png',
+        tags: [TAGS.WORDPRESS, TAGS.CSS, TAGS.JAVASCRIPT, TAGS.PHP, TAGS.CODEIGNITER],
+    },
+    {
+        title: "Federació d'Ateneus de Catalunya",
+        description: "Colaboré en la mejora del sitio web de la Federació d'Ateneus de Catalunya, consiguiendo mejoras en la funcionalidad y experiencia de usuario. Logré hacer una optimización a la hora de ver los resultados de las encuestas y  cuestionarios.",
+        link: 'https://ateneus.cat/',
+        github: '#',
+        image: '/projects/Ateneus.png',
+        tags: [TAGS.CSS, TAGS.JAVASCRIPT, TAGS.PHP, TAGS.CODEIGNITER],
+    }
+]
+---
+{
+    PROJECTS.map(({title, description, tags, image, link}) => (
+        <article class="mb-16">
+            <h3 class="text-2xl font-semibold text-[#00F5D4] mb-2">
+                {title}
+            </h3>
+            <p class="text-lg mb-4 text-pretty">
+                {description}
+            </p>
+            <ul class="flex flex-wrap justify-center gap-6 p-6">
+                {tags.map(tag => (
+                    <li class="flex flex-col items-center gap-2">
+                        <tag.icon/>{tag.name}
+                    </li>
+                ))}
+            </ul>
+            <a href={link} target="_blank" rel="noopener noreferrer">
+                <img
+                    class="rounded shadow-2xl shadow-white/10"
+                    src={image}
+                    alt={title}
+                />
+            </a>
+        </article>
+    ))
+}

@@ -1,0 +1,30 @@
+---
+import ExperienceItem from "./ExperienceItem.astro"
+
+const EXPERIENCE = [
+    {
+        date: "Julio 2023 - Septiembre 2023",
+        title: "Federació d'Ateneus de Catalunya",
+        description: "En este periodo ayudé a hacer y mejorar el sitio web de la Federació d'Ateneus de Catalunya, dedicándome sobre todo en el apartado de encuestas y cuestionarios. En este periodo utilicé tecnologías como PHP, CodeIgniter, HTML y CSS.",
+    },    
+    {
+        date: "Octubre 2023 - Mayo 2024",
+        title: "EscolaPort",
+        description: "Durante este periodo continué y acabé mis prácticas DUAL en esta empresa, donde ayudé a mantener y mejorar su web. Aquí aprendí mucho sobre desarrollo web y colaboración en equipo. Utilicé tecnologías como Wordpress, PHP, CodeIgniter, JavaScript, HTML y CSS.",
+    },
+    {
+        date: "Junio 2025 - Agosto 2025",
+        title: "Bonpreu Esclat",
+        description: "Durante este tiempo trabajé en una campaña de verano en la sección de fruta del supermercado Bonpreu Esclat de Tossa de Mar, esto me permitió desarrollar habilidades de atención al cliente y trabajo en equipo.",
+    },
+]
+---
+<ol class="relative border-s border-gray-200 ml-3">
+    {
+        EXPERIENCE.map(experience => (
+            <li class="mb-10 ms-4">
+                <ExperienceItem {...experience} />
+            </li>
+        ))
+    }
+</ol>
